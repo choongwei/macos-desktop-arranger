@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Unique identifier for this launch agent -->
+    <key>Label</key>
+    <string>com.user.desktop-arranger</string>
+
+    <!-- Script to run -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/ngchoongwei/Scripts/arrange_desktop.sh</string>
+    </array>
+
+    <!-- Watch the Desktop folder; launchd fires this job on any change -->
+    <key>WatchPaths</key>
+    <array>
+        <string>/Users/ngchoongwei/Desktop</string>
+    </array>
+
+    <!-- Minimum seconds between consecutive launches (throttle rapid bursts) -->
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <!-- Log files for troubleshooting -->
+    <key>StandardOutPath</key>
+    <string>/tmp/desktop-arranger.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/desktop-arranger-error.log</string>
+</dict>
+</plist>
